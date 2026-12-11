@@ -12,16 +12,16 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden;-webkit-user-select:none;user-select:none}
 #c{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
-#lock{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(ellipse at center,#3a0c0c 0%,#120404 60%,#000 100%);font-family:'Pixelify Sans',monospace;color:#e8c26a;text-align:center;padding:20px}
-#lock h1{margin:0;font-family:'Alfa Slab One','Arial Black',serif;font-weight:400;font-size:clamp(40px,8vw,92px);line-height:.95;letter-spacing:.02em}
-#lock h1 span{display:block;-webkit-text-stroke:2px #120402;filter:drop-shadow(3px 5px 0 #2a0804)}
-#lock h1 .a{background:linear-gradient(#fff6c0,#ffd040 40%,#f08a18 65%,#b0480c);-webkit-background-clip:text;background-clip:text;color:transparent}
-#lock h1 .b{background:linear-gradient(#ffd0c8,#e8483a 40%,#a8141e 70%,#4a0608);-webkit-background-clip:text;background-clip:text;color:transparent}
-#lock .sub{font-size:15px;letter-spacing:.3em;color:#e04a3a}
-#lock .by{font-size:13px;color:#c9a227}
-#lock input{font:18px 'Pixelify Sans',monospace;padding:10px 14px;width:min(280px,80vw);background:#140606;border:2px solid #8a6a2a;color:#ffe9b0;text-align:center;outline:none}
-#lock button{font:700 16px 'Pixelify Sans',monospace;letter-spacing:.2em;padding:10px 26px;background:linear-gradient(#a3201a,#5a0c0a);color:#ffe9b0;border:2px solid #d9a53a;cursor:pointer}
-#err{min-height:18px;color:#ff5a4a;font-size:15px}
+#lock{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px 7vh;font-family:'Pixelify Sans',monospace;color:#e8c26a;text-align:center;pointer-events:none}
+#lock .panel{pointer-events:auto;position:relative;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:16px 26px;background:linear-gradient(#3a3c42,#1e1f23 55%,#2a2b30);border:3px solid #0c0c0e;box-shadow:0 0 0 2px #5a5c62 inset,0 10px 30px rgba(0,0,0,.8),0 0 40px rgba(255,90,30,.15)}
+#lock .panel:before,#lock .panel:after{content:'';position:absolute;top:6px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0e0e4,#6a6c72 55%,#1a1a1c);box-shadow:0 0 0 1px #0c0c0e,0 calc(100% + 0px) 0 0 transparent}
+#lock .panel:before{left:6px}#lock .panel:after{right:6px}
+#lock .lbl{width:100%;font:700 13px 'Press Start 2P','Pixelify Sans',monospace;letter-spacing:.08em;color:#ffd84a;text-shadow:2px 2px 0 #000}
+#lock input{font:16px 'Press Start 2P','Pixelify Sans',monospace;padding:12px 14px;width:min(300px,70vw);background:#0c0a0a;border:2px solid #8a6a2a;box-shadow:inset 0 0 12px rgba(255,80,20,.25);color:#ffe9b0;text-align:center;outline:none}
+#lock input:focus{border-color:#ffd84a}
+#lock button{font:14px 'Press Start 2P','Pixelify Sans',monospace;padding:12px 20px;background:linear-gradient(#b02a1a,#5a0c0a);color:#ffe9b0;border:2px solid #d9a53a;cursor:pointer;text-shadow:2px 2px 0 #000;box-shadow:0 3px 0 #2a0404}
+#lock button:hover{filter:brightness(1.2)}
+#err{min-height:16px;color:#ff5a4a;font:12px 'Press Start 2P','Pixelify Sans',monospace;text-shadow:2px 2px 0 #000}
 #ui{position:fixed;top:8px;right:8px;z-index:8;display:flex;gap:6px}
 #ui button{width:36px;height:36px;border:1px solid rgba(217,165,58,.6);background:rgba(20,6,6,.55);color:#ffd890;font-size:15px;border-radius:4px;cursor:pointer;padding:0;line-height:36px}
 </style>
@@ -30,12 +30,12 @@ html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden;-webki
 <canvas id="c"></canvas>
 <div id="ui"><button id="bMute" title="Dźwięk (M)">♪</button><button id="bPause" title="Pauza (P)">II</button><button id="bFs" title="Pełny ekran (F)">⛶</button></div>
 <div id="lock">
-  <h1><span class="a">METAL</span><span class="b">HAMMER</span></h1>
-  <div class="sub">— OSTATNIA LAMPA —</div>
-  <div class="by">by AigorMeny</div>
-  <input id="pw" type="password" placeholder="Hasło Zakonu" autocomplete="off">
-  <button id="pwb">WEJDŹ</button>
-  <div id="err"></div>
+  <div class="panel">
+    <div class="lbl">PODAJ HASŁO ZAKONU</div>
+    <input id="pw" type="password" placeholder="••••••••" autocomplete="off" aria-label="Hasło">
+    <button id="pwb">WEJDŹ</button>
+    <div id="err" style="width:100%"></div>
+  </div>
 </div>
 <script>
 'use strict';
@@ -799,16 +799,57 @@ function chunky(t,cols,px){const key=t+'|'+px+'|'+cols[1];let c=CHC.get(key);if(
  lx.fillStyle='rgba(255,255,255,.55)';for(let k=0;k<t.length*2;k++)lx.fillRect(cx+(r()-.5)*tw,base-fs*(.2+r()*.55),fs*.05,fs*.02);
  x.drawImage(L,0,0);CHC.set(key,c);return c}
 function bigText(t,cx,cy,sz,cols){const c=chunky(t,cols||GOLD,Math.max(8,Math.round(sz*S)));ctx.drawImage(c,Math.round(OX+cx*S-c.width/2),Math.round(OY+cy*S-c.height*.72))}
-function drawLogo(cx,top,maxW){const ref=chunky('HAMMER',RED,100);const px=Math.max(10,Math.floor(100*Math.min(maxW*S,cv.width*.9)/ref.width));
- const a=chunky('METAL',GOLD,Math.round(px*1.12)),b=chunky('HAMMER',RED,px);const y0=OY+top*S;ctx.drawImage(a,Math.round(OX+cx*S-a.width/2),Math.round(y0));ctx.drawImage(b,Math.round(OX+cx*S-b.width/2),Math.round(y0+a.height*.74));
- return(a.height*.74+b.height)/S}
-document.fonts&&document.fonts.ready.then(()=>{CHC.clear()});
+const PLC=new Map();
+function makePlate(px){if(PLC.has(px))return PLC.get(px);if(PLC.size>6)PLC.clear();
+ const a=chunky('METAL',GOLD,Math.round(px*1.12)),b=chunky('HAMMER',RED,px);const r=lrng(px*7+11);
+ const pw=Math.max(a.width,b.width)+px*.9,ph=a.height*.72+b.height+px*.35,pad=px*.45;const c=mk(pw+pad*2,ph+pad*2),x=c.getContext('2d');const X0=pad,Y0=pad;
+ const pts=[];const chip=(cx,cy,dx,dy)=>{const s=px*(.12+r()*.25);pts.push([cx+dx*s*r(),cy],[cx,cy+dy*s])};
+ pts.push([X0+px*.3,Y0]);for(let k=1;k<6;k++)pts.push([X0+pw*k/6,Y0+(r()<.3?px*.08*r():0)]);pts.push([X0+pw-px*.5,Y0],[X0+pw,Y0+px*.45]);
+ for(let k=1;k<4;k++)pts.push([X0+pw-(r()<.3?px*.1*r():0),Y0+ph*k/4]);pts.push([X0+pw,Y0+ph-px*.2],[X0+pw-px*.35,Y0+ph]);
+ for(let k=5;k>0;k--)pts.push([X0+pw*k/6,Y0+ph-(r()<.35?px*.12*r():0)]);pts.push([X0+px*.5,Y0+ph],[X0,Y0+ph-px*.5]);
+ for(let k=3;k>0;k--)pts.push([X0+(r()<.3?px*.1*r():0),Y0+ph*k/4]);pts.push([X0,Y0+px*.3]);
+ const path=(dx,dy)=>{x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0]+dx,p[1]+dy):x.moveTo(p[0]+dx,p[1]+dy));x.closePath()};
+ x.fillStyle='rgba(0,0,0,.65)';path(px*.08,px*.14);x.fill();
+ path(0,0);const gd=x.createLinearGradient(0,Y0,0,Y0+ph);gd.addColorStop(0,'#6a6c72');gd.addColorStop(.35,'#3a3c42');gd.addColorStop(.7,'#2a2c30');gd.addColorStop(1,'#46484e');x.fillStyle=gd;x.fill();
+ x.save();path(0,0);x.clip();
+ for(let k=0;k<ph;k+=2){x.fillStyle='rgba(255,255,255,'+(r()*.05)+')';x.fillRect(X0,Y0+k,pw,1)}
+ for(let k=0;k<9;k++){const rx=X0+r()*pw,ry=Y0+r()*ph,rd=px*(.25+r()*.6);const rg=x.createRadialGradient(rx,ry,0,rx,ry,rd);rg.addColorStop(0,'rgba(150,64,20,.55)');rg.addColorStop(.6,'rgba(110,44,14,.3)');rg.addColorStop(1,'rgba(90,30,10,0)');x.fillStyle=rg;x.fillRect(rx-rd,ry-rd,rd*2,rd*2)}
+ for(let k=0;k<5;k++){const dx=X0+r()*pw,dy=Y0+r()*ph,dr=px*(.15+r()*.2);const dg=x.createRadialGradient(dx-dr*.3,dy-dr*.3,0,dx,dy,dr);dg.addColorStop(0,'rgba(255,255,255,.18)');dg.addColorStop(.5,'rgba(0,0,0,.25)');dg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=dg;x.beginPath();x.arc(dx,dy,dr,0,7);x.fill()}
+ x.lineWidth=Math.max(1,px*.012);for(let k=0;k<40;k++){const sx=X0+r()*pw,sy=Y0+r()*ph,l=px*(.2+r()*.9),an=(r()-.5)*.9;x.strokeStyle=r()<.5?'rgba(255,255,255,.22)':'rgba(0,0,0,.35)';x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+Math.cos(an)*l,sy+Math.sin(an)*l);x.stroke()}
+ x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=px*.14;path(0,0);x.stroke();x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=px*.03;path(-px*.04,-px*.04);x.stroke();
+ let cx2=X0+pw*.82,cy2=Y0;x.strokeStyle='#0c0c0e';x.lineWidth=Math.max(1.5,px*.035);x.beginPath();x.moveTo(cx2,cy2);for(let k=0;k<6;k++){cx2+=(r()-.6)*px*.25;cy2+=px*(.1+r()*.15);x.lineTo(cx2,cy2)}x.stroke();
+ x.strokeStyle='rgba(255,255,255,.2)';x.lineWidth=Math.max(1,px*.012);x.stroke();x.restore();
+ x.drawImage(a,Math.round(X0+pw/2-a.width/2),Math.round(Y0+px*.12));x.drawImage(b,Math.round(X0+pw/2-b.width/2),Math.round(Y0+px*.12+a.height*.72));
+ x.save();path(0,0);x.clip();for(let k=0;k<7;k++){const rx=X0+pw*(.15+r()*.7),ry=Y0+ph*(.15+r()*.7),rd=px*(.025+r()*.05);x.fillStyle='rgba(120,50,16,.45)';x.beginPath();x.arc(rx,ry,rd,0,7);x.fill()}x.restore();
+ const bolt=(bx,by,s,hex)=>{x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.arc(bx+s*.25,by+s*.35,s,0,7);x.fill();
+  const bg=x.createRadialGradient(bx-s*.35,by-s*.35,s*.1,bx,by,s);bg.addColorStop(0,'#d8d8dc');bg.addColorStop(.5,'#7a7c82');bg.addColorStop(1,'#2a2a2e');x.fillStyle=bg;x.beginPath();
+  if(hex){for(let k=0;k<6;k++){const an=k/6*6.283+.3;k?x.lineTo(bx+Math.cos(an)*s,by+Math.sin(an)*s):x.moveTo(bx+Math.cos(an)*s,by+Math.sin(an)*s)}x.closePath()}else x.arc(bx,by,s,0,7);x.fill();
+  x.strokeStyle='#141416';x.lineWidth=Math.max(1,s*.18);x.stroke();if(hex){x.beginPath();x.moveTo(bx-s*.55,by);x.lineTo(bx+s*.55,by);x.stroke()}
+  const rg=x.createLinearGradient(bx,by,bx,by+s*3.2);rg.addColorStop(0,'rgba(140,60,18,.55)');rg.addColorStop(1,'rgba(140,60,18,0)');x.fillStyle=rg;x.fillRect(bx-s*.3,by+s*.6,s*.6,s*2.6)};
+ const rs=px*.085;for(let k=0;k<=9;k++){const t=k/9;if(r()<.12)continue;bolt(X0+px*.35+t*(pw-px*.7),Y0+px*.16,rs,false);bolt(X0+px*.35+t*(pw-px*.7),Y0+ph-px*.16,rs,false)}
+ for(let k=1;k<4;k++){bolt(X0+px*.16,Y0+ph*k/4,rs,false);bolt(X0+pw-px*.16,Y0+ph*k/4,rs,false)}
+ for(const[sx2,sy2] of[[X0-px*.15,Y0+ph*.2],[X0+pw-px*.35,Y0+ph*.2],[X0-px*.15,Y0+ph*.62],[X0+pw-px*.35,Y0+ph*.62]]){
+  x.fillStyle='rgba(0,0,0,.5)';x.fillRect(sx2+px*.06,sy2+px*.1,px*.5,ph*.2);const sg=x.createLinearGradient(sx2,0,sx2+px*.5,0);sg.addColorStop(0,'#2a2a2e');sg.addColorStop(.5,'#6a6a70');sg.addColorStop(1,'#2a2a2e');
+  x.fillStyle=sg;x.fillRect(sx2,sy2,px*.5,ph*.2);x.strokeStyle='#0e0e10';x.lineWidth=Math.max(1,px*.02);x.strokeRect(sx2,sy2,px*.5,ph*.2);bolt(sx2+px*.25,sy2+ph*.05,rs*1.35,true);bolt(sx2+px*.25,sy2+ph*.15,rs*1.35,true)}
+ PLC.set(px,c);return c}
+function drawLogo(cx,top,maxW){const ref=chunky('HAMMER',RED,100);const ratio=(ref.width/100)+1.8;const px=Math.max(10,Math.floor(Math.min(maxW*S,cv.width*.92)/ratio));
+ const c=makePlate(px);ctx.drawImage(c,Math.round(OX+cx*S-c.width/2),Math.round(OY+top*S));return c.height/S}
+let lockBooms=[];
+function drawLockScene(){drawBG('desert',menuCam*1.6);g.fillStyle='rgba(40,6,0,.32)';g.fillRect(0,0,W,H);
+ g.save();g.globalAlpha=.1;g.fillStyle='#fff0c0';for(let k=0;k<3;k++){const bx=W*(.18+k*.32),an=-Math.PI/2+Math.sin(T*.012+k*2)*.55;g.beginPath();g.moveTo(bx,GY);g.lineTo(bx+Math.cos(an-.07)*300,GY+Math.sin(an-.07)*300);g.lineTo(bx+Math.cos(an+.07)*300,GY+Math.sin(an+.07)*300);g.fill()}g.restore();
+ if(T%45===0)lockBooms.push({x:rr(30,W-30),y:rr(GY-80,GY-20),t:0,rb:[12,18,24][ri(0,2)]});
+ for(const b of lockBooms){const c=boomFrame(b.rb,Math.min(13,b.t>>1));g.globalAlpha=.85;g.drawImage(c,Math.round(b.x-c.width/2),Math.round(b.y-c.height/2));g.globalAlpha=1;b.t++}lockBooms=lockBooms.filter(b=>b.t<28);
+ const heroes=[['kas',W*.12],['okt',W*.2],['mir',W*.27]];for(const[id,hx] of heroes){g.save();g.translate(Math.round(hx),GY);g.scale(2,2);drawHeroAt(id,0,0,1,{aim:'f',shoot:(T+hx|0)%34<3?3:0},T);g.restore()}
+ const foes=[['tusk',W*.74],['tuskGun',W*.82],['cultist',W*.9],['tusk',W*.97]];for(const[ty,fx] of foes){const fe={type:ty,vx:0,st:'walk',t:0,shoot:(T+fx|0)%40<4?6:0,face:-1};g.save();g.translate(Math.round(fx),GY);g.scale(2,2);sprite(0,0,false,()=>enemyArt(rec(-1),fe,T));g.restore()}
+ const gr=g.createLinearGradient(0,H*.55,0,H);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.75)');g.fillStyle=gr;g.fillRect(0,0,W,H)}
+function drawLockUI(){const h=drawLogo(W/2,8,W*.56);txt('— OSTATNIA LAMPA —   by AigorMeny',W/2,8+h+8,6,'#ffd84a','center','#1a0303',FA)}
+document.fonts&&document.fonts.ready.then(()=>{CHC.clear();PLC.clear()});
 function emblemArt(R){R(-2,-12,4,34,'#3a2a1a');R(-2,2,4,2,'#d9a830');R(-2,10,4,2,'#d9a830');R(-3,20,6,3,'#d9a830');
  R(-18,-18,36,13,'#a6a6ae');R(-18,-10,36,5,'#5a5a62');R(-4,-18,8,13,'#d9a830');R(-20,-16,2,10,'#d9a830');R(18,-16,2,10,'#d9a830');
  R(-3,-16,6,5,'#e8e0d0');R(-2,-11,4,2,'#e8e0d0');R(-2,-15,1,2,'#200');R(1,-15,1,2,'#200');R(-3,-26,6,8,'#ff6a1a');R(-2,-29,4,9,'#ffb030');R(-1,-28,2,6,'#fff2a0')}
 function drawTitleBG(th){drawBG(th,menuCam);g.fillStyle='rgba(20,0,0,.35)';g.fillRect(0,0,W,H)}
 function render(){overlay.length=0;hits=[];g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
- if(state==='lock'){g.fillStyle='#000';g.fillRect(0,0,W,H)}
+ if(state==='lock')drawLockScene();
  else if(state==='title'){drawTitleBG('desert')}
  else if(state==='select'||state==='diff'){drawTitleBG('forge');g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,0,W,H);if(state==='select')drawSelectBuf();else drawDiffBuf()}
  else if(state==='story'){drawTitleBG(story.th);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,0,W,H);g.save();g.translate(Math.round(W*.14),H-26);g.scale(3,3);drawHeroAt(hero.id,0,0,1,{aim:'f'},T);g.restore()}
@@ -818,7 +859,7 @@ function render(){overlay.length=0;hits=[];g.setTransform(1,0,0,1,0,0);g.globalA
  let sx=0,sy=0;if(shake>.4&&!paused){sx=(rnd()-.5)*shake*S;sy=(rnd()-.5)*shake*S}
  ctx.drawImage(buf,OX+sx,OY+sy,W*S,H*S);
  for(const o of overlay)txt(o[0],o[1],o[2],o[3]*.8,o[4],o[5],o[6]||'#000',FA);
- if(state==='title')drawTitleUI();else if(state==='select')drawSelectUI();else if(state==='diff')drawDiffUI();else if(state==='story')drawStoryUI();
+ if(state==='lock')drawLockUI();else if(state==='title')drawTitleUI();else if(state==='select')drawSelectUI();else if(state==='diff')drawDiffUI();else if(state==='story')drawStoryUI();
  else if(state==='end')drawEndUI();else if(state!=='lock')drawHUD();
  drawCRT()}
 function drawEnemy(e){const ox=Math.round(e.x-camX),oy=Math.round(e.y);if(ox<-110||ox>W+110)return;const fl=e.hitT>0&&e.hitT%2===1;const t=T+e.id*7;
@@ -884,7 +925,7 @@ function drawHUD(){if(!P)return;
  if(state==='over'){box(0,0,W,H,'rgba(0,0,0,.55)');bigText('KONIEC GRY',W/2,H/2-18,26,RED);txt('KONTYNUOWAĆ?  '+Math.max(0,Math.ceil(overT/60)),W/2,H/2+12,8,'#ffd84a','center','#000',FA);txt('Z / ENTER = tak     ESC = menu',W/2,H/2+26,7,'#ffffff')}
  if(paused){bigText('PAUZA',W/2,H/2,24,GOLD);txt('P / ESC — wznów     M — dźwięk',W/2,H/2+18,7,'#ffffff')}}
 function drawTitleUI(){txt('HI-SCORE',W/2,10,5,'#ff5a4a','center','#000',FA);txt(String(Math.max(best,0)).padStart(8,'0'),W/2,19,6,'#ffffff','center','#000',FA);
- const h=drawLogo(W/2,34,W*.5);const sy=34+h;txt('— OSTATNIA LAMPA —',W/2,sy+8,6,'#ff6a4a','center','#1a0303',FA);txt('by AigorMeny',W/2+W*.22,sy+19,7,'#ffd84a','right','#1a0303');const py=Math.max(182,sy+38);
+ const h=drawLogo(W/2,26,W*.52);const sy=26+h;txt('— OSTATNIA LAMPA —',W/2,sy+8,6,'#ff6a4a','center','#1a0303',FA);txt('by AigorMeny',W/2+W*.22,sy+19,7,'#ffd84a','right','#1a0303');const py=Math.max(182,sy+38);
  if(Math.floor(T/25)%2)txt(credits?'NACIŚNIJ START':'WRZUĆ MONETĘ',W/2,py,8,credits?'#ffffff':'#ffd84a','center','#5a0808',FA);
  txt('CREDIT '+credits,W-8,206,5,'#ffffff','right','#000',FA);txt('© 2026 AIGORMENY',W/2,206,5,'#e8d8b0','center','#000',FA);
  txt('ENTER/5 moneta, start  •  ←→ ruch  ↑ góra  ↓ kucnij  •  Z strzał  X skok  C granat  •  F ekran  M dźwięk  V CRT',W/2,218,4.6,'#c8b890','center','#000')}
@@ -922,7 +963,7 @@ function unlock(){lock.style.display='none';state='title';initAudio();playSong('
 function tryPw(){if(sha256(inp.value.trim())===PASS_HASH){try{sessionStorage.setItem('mh_ok','1')}catch(e){}unlock()}else{err.textContent='HEREZJA! Błędne hasło.';inp.value=''}}
 document.getElementById('pwb').onclick=tryPw;inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();tryPw()}});
 let ok=false;try{ok=sessionStorage.getItem('mh_ok')==='1'}catch(e){}
-if(ok){lock.style.display='none';state='title';playSong('title')}
+if(ok){lock.style.display='none';state='title'}playSong('title');
 })();
 </script>
 </body>
