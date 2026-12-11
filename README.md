@@ -37,7 +37,7 @@ W obu trybach uderzenie we własną naczepę kończy grę wybuchem i napisem BOO
 
 ## Metalhammer
 
-W folderze `metalhammer/` jest druga gra: **METALHAMMER — Ostatnia Lampa** (by AigorMeny), arcade'owa strzelanka w stylu run-and-gun z trzema misjami, bossami, dźwiękiem i sterowaniem dotykowym. Gra jest chroniona hasłem.
+W folderze `metalhammer/` jest druga gra: **METALHAMMER — Ostatnia Lampa** (by AigorMeny), arcade'owa strzelanka run-and-gun na PC: pixel art, trzy misje z bossami, czołg do wsiadania i dźwięk. Sterowanie: strzałki, Z/A strzał, X/S skok, C/D granat. Gra jest chroniona hasłem.
 
 Adres po włączeniu GitHub Pages: `https://aigormeny.github.io/cysterka/metalhammer/`
 
