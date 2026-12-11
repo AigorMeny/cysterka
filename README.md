@@ -41,6 +41,10 @@ W folderze `metalhammer/` jest druga gra: **METALHAMMER — Ostatnia Lampa** (by
 
 Adres po włączeniu GitHub Pages: `https://aigormeny.github.io/cysterka/metalhammer/`
 
+## Metalhammer: Mrok Katedry (izometryczna)
+
+W folderze `metalhammer-iso/` jest wersja w rzucie izometrycznym w stylu klasycznych gier RPG akcji z lat 90: klik myszą to ruch i atak, losowe lochy, łup, poziomy postaci i trzech bossów. Adres: `https://aigormeny.github.io/cysterka/metalhammer-iso/`
+
 ## Licencja
 
 MIT
