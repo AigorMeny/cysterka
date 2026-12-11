@@ -35,6 +35,12 @@ W obu trybach uderzenie we własną naczepę kończy grę wybuchem i napisem BOO
 2. Wejdź w **Settings → Pages**, wybierz **Deploy from a branch**, gałąź `main` i folder `/ (root)`, kliknij **Save**.
 3. Po minucie gra będzie dostępna pod `https://TWOJ-LOGIN.github.io/NAZWA-REPO/`.
 
+## Metalhammer
+
+W folderze `metalhammer/` jest druga gra: **METALHAMMER — Ostatnia Lampa** (by AigorMeny), arcade'owa strzelanka w stylu run-and-gun z trzema misjami, bossami, dźwiękiem i sterowaniem dotykowym. Gra jest chroniona hasłem.
+
+Adres po włączeniu GitHub Pages: `https://aigormeny.github.io/cysterka/metalhammer/`
+
 ## Licencja
 
 MIT
