@@ -272,15 +272,15 @@ document.getElementById('bMute').onclick=()=>{initAudio();toggleMute()};
 
 /* ================= DATA ================= */
 const HEROES=[
- {id:'kas',name:'BRAT KASIMIR VAEL',short:'KASIMIR',role:'Pancerny Krzyżowiec Zakonu Żelaznej Lampy',
+ {id:'kas',name:'BRAT-KAPITAN KASIMIR VAEL',short:'KASIMIR',role:'Krzyżowiec w Zbroi Wotywnej, Zakon Żelaznej Lampy',
   desc:'Ciężki pancerz (+1 trafienie). Karabin Krucjaty bije mocno. Wolniejszy, ale nie do zatrzymania.',
-  spd:1.5,jump:6.5,hpB:1,dj:false,gren:10,weapon:'crusade',stats:[5,2,4],helm:'#8e1b1b'},
- {id:'mir',name:'MIRA SZRON',short:'MIRA',role:'Sędzia-Łowczyni Trybunału Popiołu',
+  spd:1.5,jump:6.5,hpB:1,dj:false,gren:10,weapon:'crusade',stats:[5,2,4],helm:'#3a3e46'},
+ {id:'mir',name:'SĘDZINA-ŁOWCZYNI MIRA SZRON',short:'MIRA',role:'Trybunał Popiołu — tropi herezję także wśród swoich',
   desc:'Najszybsza, z podwójnym skokiem. Pistolet Wyroku strzela błyskawicznie. Lekki płaszcz.',
-  spd:1.95,jump:6.1,hpB:0,dj:true,gren:10,weapon:'verdict',stats:[2,5,3],helm:'#15151c'},
- {id:'okt',name:'MECHANISTA OKTAW-9',short:'OKTAW-9',role:'Kapłan Zębatki z Bractwa Miedzi',
+  spd:1.95,jump:6.1,hpB:0,dj:true,gren:10,weapon:'verdict',stats:[2,5,3],helm:'#0e0e14'},
+ {id:'okt',name:'MECHANISTA OKTAW-9',short:'OKTAW-9',role:'Kapłan Zębatki, wyznawca Świętej Maszyny',
   desc:'Promiennik przebija wrogów na wylot. Serwo-ramię miażdży z bliska. 15 granatów na start.',
-  spd:1.7,jump:6.3,hpB:0,dj:false,gren:15,weapon:'ray',stats:[3,3,5],helm:'#1f4a42'}
+  spd:1.7,jump:6.3,hpB:0,dj:false,gren:15,weapon:'ray',stats:[3,3,5],helm:'#16302a'}
 ];
 const DIFFS=[
  {name:'REKRUT',desc:'Dla nowicjuszy Zakonu. 3 trafienia na życie, 5 żyć.',hp:3,lives:5,ehp:.8,efire:1.5,spawn:.8,bhp:.75,bspd:.85},
@@ -295,34 +295,35 @@ const EDEF={tusk:{hp:3,w:14,h:26,sc:100},tuskGun:{hp:3,w:14,h:26,sc:120},thrower
  cultist:{hp:3,w:12,h:28,sc:150},possessed:{hp:4,w:14,h:22,sc:200},imp:{hp:2,w:14,h:12,fly:1,sc:150},spawn:{hp:2,w:12,h:12,sc:100},
  horned:{hp:9,w:30,h:24,sc:400},eye:{hp:5,w:16,h:16,fly:1,sc:300}};
 const LEVELS=[
- {theme:'desert',name:'RDZAWE PUSTKOWIA',song:'l1',len:3900,boss:'walker',bossName:'HERSZT BRZUCHOŁOM — KROCZAK ZŁOMU',veh:[1350],
+ {theme:'desert',quote:'„Ogień oczyszcza. Wiara chroni. Wątpliwość zabija.”',name:'RDZAWE PUSTKOWIA',song:'l1',len:3900,boss:'walker',bossName:'HERSZT BRZUCHOŁOM — KROCZAK ZŁOMU',veh:[1350],
   plats:[[430,GY-32,64],[560,GY-56,56],[1000,GY-32,90],[1700,GY-36,72],[1820,GY-60,60],[2230,GY-32,96],[2700,GY-40,64],[2820,GY-64,60],[3150,GY-32,80]],
   caps:[[700,GY],[1250,GY],[1850,GY-60],[2450,GY],[2850,GY-64],[3350,GY]],
   spawns:[[260,'tusk',2],[480,'tuskGun',1],[720,'tusk',3],[900,'thrower',1],[1080,'bike',1],[1250,'tuskGun',2],[1420,'tusk',4],[1600,'bike',2],[1880,'thrower',2],[2050,'tusk',3],[2150,'tuskGun',2],[2380,'bike',2],[2520,'tusk',4],[2760,'tuskGun',2],[2980,'thrower',2],[3120,'tusk',3],[3300,'bike',2],[3420,'tuskGun',2]],
   drops:['H','B','R','H','F','S']},
- {theme:'forge',name:'KUŹNIA-KATEDRA SANCTUS FERRUM',song:'l2',len:4000,boss:'vex',bossName:'ARCYKAPŁAN VEX MORROW',veh:[],
+ {theme:'forge',quote:'„Herezja zaczyna się od pytania. Kończy się na stosie.”',name:'KUŹNIA-KATEDRA SANCTUS FERRUM',song:'l2',len:4000,boss:'vex',bossName:'ARCYKAPŁAN VEX MORROW',veh:[],
   plats:[[380,GY-36,80],[760,GY-46,70],[880,GY-70,60],[1300,GY-36,100],[1700,GY-40,70],[1820,GY-64,60],[2300,GY-36,90],[2700,GY-46,80],[3200,GY-36,90],[3330,GY-62,60]],
   caps:[[600,GY],[900,GY-70],[1500,GY],[2100,GY],[2720,GY-46],[3400,GY]],
   spawns:[[260,'cultist',2],[460,'imp',2],[700,'possessed',2],[900,'cultist',3],[1100,'tusk',3],[1250,'imp',3],[1450,'possessed',3],[1650,'cultist',2],[1800,'tuskGun',2],[2000,'imp',3],[2200,'possessed',3],[2400,'cultist',3],[2600,'imp',2],[2750,'possessed',2],[2900,'cultist',3],[3100,'imp',3],[3300,'possessed',3],[3450,'cultist',2]],
   drops:['L','H','F','B','R','+']},
- {theme:'rift',name:'SZCZELINA POPIOŁU',song:'l3',len:3700,boss:'singer',bossName:'TEN-KTÓRY-ŚPIEWA-W-POPIELE',veh:[1250],
+ {theme:'rift',quote:'„Gdy Pustka patrzy, nie mrugaj.”',name:'SZCZELINA POPIOŁU',song:'l3',len:3700,boss:'singer',bossName:'TEN-KTÓRY-ŚPIEWA-W-POPIELE',veh:[1250],
   plats:[[420,GY-38,80],[900,GY-46,70],[1020,GY-70,60],[1500,GY-38,90],[2000,GY-44,70],[2120,GY-68,60],[2600,GY-38,90],[3000,GY-46,80]],
   caps:[[640,GY],[1040,GY-70],[1700,GY],[2140,GY-68],[2800,GY],[3200,GY]],
   spawns:[[240,'spawn',4],[450,'eye',1],[650,'horned',1],[850,'spawn',5],[1000,'imp',3],[1200,'eye',2],[1400,'horned',2],[1600,'possessed',3],[1800,'spawn',6],[2000,'eye',2],[2200,'horned',2],[2400,'imp',4],[2600,'spawn',5],[2800,'horned',2],[3000,'eye',2],[3150,'possessed',3]],
   drops:['L','R','+','H','F','B']}
 ];
 const PROLOG=[
- {title:'PROLOG',text:'Dziewięć tysięcy lat po Wygaśnięciu Słońc ludzkość trwa już tylko w świetle Ostatniej Lampy — świętego reaktora-relikwii, którego płomień trzyma Pustkę z dala od zamieszkanych światów.'},
- {title:'KARDINAS PRIME',text:'Na świecie-kuźni Kardinas Prime Lampa zgasła. Relikwię skradziono, a na pustkowia runęła Horda Kłowiarzy — złomowe bestie, które żyją tylko dla rzezi i hałasu.'},
- {title:'ZAKON ŻELAZNEJ LAMPY',text:'Zakon wysyła swoich ostatnich wybranych. Nie ma posiłków. Nie ma odwrotu. Jest tylko wojna — i Lampa, która musi zapłonąć znowu.'}];
+ {title:'PROLOG',text:'Od dziesięciu tysięcy lat Święte Dominium płonie wojną. Gwiazdy gasną jedna po drugiej, a ludzkość trwa tylko w blasku Ostatniej Lampy — relikwii, której płomień trzyma Pustkę z dala od miliardów dusz.'},
+ {title:'KARDINAS PRIME',text:'Świat-kuźnia Kardinas Prime. Miasta-ule sięgają chmur, a w ich cieniu miliony pielgrzymów modlą się przy maszynach. Tej nocy Lampa zgasła. Relikwię skradziono, a na rdzawe pustkowia runęła Horda Kłowiarzy.'},
+ {title:'KAZANIE',text:'„Nie ma niewinnych — są tylko nieosądzeni. Nie ma pokoju — jest tylko chwila między wojnami. Idźcie, a płomień niech was prowadzi albo spali.” — Arcybiskup-Wojownik Halden Krwawa Świeca'},
+ {title:'ZAKON ŻELAZNEJ LAMPY',text:'Zakon wysyła ostatnich wybranych. Bez posiłków. Bez odwrotu. Bez litości. Ich imiona już wyryto na ścianie poległych — na wszelki wypadek.'}];
 const BRIEFS=[
- {title:'MISJA 1 — RDZAWE PUSTKOWIA',text:'Horda herszta Brzuchołoma zalała pustkowia wokół rozbitych iglic. Przebij się przez złomowe forty, uwolnij skutych pielgrzymów i zniszcz jego kroczącą machinę. W ruinach stoi porzucony czołg Relikwiarz — wskocz do niego!'},
- {title:'MISJA 2 — KUŹNIA-KATEDRA',text:'Kłowiarze byli tylko zasłoną. W sercu Kuźni-Katedry Sanctus Ferrum Kult Wyjącej Pustki przekuwa Lampę w klucz do Szczeliny. Powstrzymaj Arcykapłana Vexa Morrowa.'},
- {title:'MISJA 3 — SZCZELINA POPIOŁU',text:'Za późno. Szczelina pękła nad miastem, a z popiołu podnosi się Ten-Który-Śpiewa. Wejdź w Pustkę, przebij jego płonące serce i odzyskaj Ostatnią Lampę.'}];
+ {title:'MISJA 1 — RDZAWE PUSTKOWIA',text:'Horda herszta Brzuchołoma zalała pustkowia wokół rozbitych iglic, paląc kaplice i zakuwając pielgrzymów w łańcuchy. Przebij się przez złomowe forty i zniszcz jego kroczącą machinę. W ruinach czeka porzucony czołg Relikwiarz.'},
+ {title:'MISJA 2 — KUŹNIA-KATEDRA',text:'Kłowiarze byli tylko zasłoną. W sercu Kuźni-Katedry Sanctus Ferrum Kult Wyjącej Pustki przekuwa Lampę w klucz do Szczeliny. Kapłani, którym ufaliśmy, śpiewają teraz dla czegoś innego. Spal ich wszystkich. Zatrzymaj Arcykapłana Vexa Morrowa.'},
+ {title:'MISJA 3 — SZCZELINA POPIOŁU',text:'Za późno. Szczelina pękła nad miastem-ulem, a z popiołu dwóch milionów dusz podnosi się Ten-Który-Śpiewa. Wejdź w Pustkę. Przebij jego płonące serce. Nie słuchaj jego pieśni.'}];
 function ENDING(){return[
- {title:'ZWYCIĘSTWO',text:'Ten-Który-Śpiewa-w-Popiele rozpada się w deszcz iskier. Z jego serca wypada Ostatnia Lampa — wciąż ciepła.'},
- {title:'ŚWIATŁO',text:hero.name+' unosi relikwię. Płomień budzi się, a Szczelina z jękiem zasklepia się nad Kardinas Prime.'},
- {title:'EPILOG',text:'Pustka cofnęła się. Na razie. Pustka pamięta każde imię — a Zakon pamięta każdego poległego. Wojna czeka.'}]}
+ {title:'ZWYCIĘSTWO',text:'Ten-Który-Śpiewa-w-Popiele rozpada się w deszcz iskier. Z jego serca wypada Ostatnia Lampa — wciąż ciepła, wciąż głodna.'},
+ {title:'ŚWIATŁO',text:hero.name+' unosi relikwię. Płomień budzi się, a Szczelina z jękiem zasklepia się nad Kardinas Prime. Na ulicach nie został nikt, kto mógłby wiwatować.'},
+ {title:'EPILOG',text:'Zwycięstwo to tylko odroczenie. Na Kardinas Prime pochowano dwa miliony pielgrzymów, a Zakon dopisał kolejne imiona do ściany poległych. Lampa płonie. Wojna trwa. Wojna zawsze trwa.'}]}
 
 /* ================= STATE ================= */
 let state='lock',paused=false,T=0;
@@ -351,6 +352,8 @@ function spireS(c,x,base,w,h,col,win,s){const r=lrng(s);c.fillStyle=col;c.fillRe
  for(const sd of[-1,1]){const sx=x+sd*(w/2+4),sh=h*(.45+r()*.2);c.fillRect(sx-1.5|0,base-sh|0,3,sh|0);c.beginPath();c.moveTo(sx-3,base-sh);c.lineTo(sx,base-sh-10);c.lineTo(sx+3,base-sh);c.fill()}
  c.fillStyle=win;for(let k=0;k<8;k++)if(r()<.7)c.fillRect(x-w*.3+r()*w*.6|0,base-h+6+r()*h*.8|0,1,2)}
 function cloud(c,x,y,w,cols,s){const r=lrng(s);for(let pass=0;pass<3;pass++){c.fillStyle=cols[pass];for(let k=0;k<7;k++){const px=x+(k/6-.5)*w*.9,py=y-Math.sin(k/6*Math.PI)*w*.12-pass*2,rad=w*(.12+r()*.08)*(1-pass*.22);c.beginPath();c.arc(px+pass*2,py,rad,0,7);c.fill()}}}
+function skullCarve(c,x,y,sz,col,dk){c.fillStyle=col;c.beginPath();c.arc(x,y,sz,Math.PI,0);c.fill();c.fillRect(x-sz,y,sz*2,sz*.55);c.fillRect(x-sz*.6,y+sz*.55,sz*1.2,sz*.45);
+ c.fillStyle=dk;c.beginPath();c.arc(x-sz*.42,y+sz*.05,sz*.28,0,7);c.fill();c.beginPath();c.arc(x+sz*.42,y+sz*.05,sz*.28,0,7);c.fill();c.fillRect(x-sz*.1,y+sz*.35,sz*.2,sz*.2);for(let k=-2;k<=2;k++)c.fillRect(x+k*sz*.22-1,y+sz*.62,2,sz*.38)}
 function statue(c,x,base,col,lt){c.fillStyle=shade(col,.8);c.fillRect(x-11,base-16,22,16);c.fillStyle=col;c.fillRect(x-8,base-56,16,40);c.fillRect(x-6,base-67,12,11);c.fillRect(x-10,base-48,3,26);
  c.fillRect(x+8,base-72,3,52);c.fillRect(x+4,base-54,11,3);c.fillStyle=lt;c.fillRect(x-3,base-63,6,2);c.fillRect(x+8,base-72,1,22);c.fillRect(x-8,base-56,16,2)}
 function tankWreck(c,x,base){c.fillStyle='#24140c';c.fillRect(x-32,base-11,64,11);c.fillStyle='#3a2a20';for(let k=0;k<6;k++){c.beginPath();c.arc(x-26+k*10.5,base-5,4,0,7);c.fill()}
@@ -391,12 +394,13 @@ function genBG(th){if(BGC[th])return BGC[th];const LW=960;const L=[mk(LW,H),mk(L
   a.fillStyle='rgba(246,192,122,.35)';a.fillRect(0,GY-50,LW,50);
   for(let i=0;i<6;i++){const x=i*160+R()*30,w=80+R()*50,h=60+R()*45,s=i*71+3;wrap3(LW,o=>ruin(b,x+o,GY+2,w,h,s,['#8a5236','#4e2a18','#b8865a','#2a140c']))}
   for(let i=0;i<3;i++){const x=R()*LW;wrap3(LW,o=>statue(b,x+o,GY+2,'#7a6050','#a88a70'))}
+  for(let i=0;i<4;i++){const x=R()*LW,y=GY-90-R()*30;wrap3(LW,o=>skullCarve(a,x+o,y,14+R()*0,'#b07a58','#3a1a10'))}
   for(let i=0;i<14;i++){const x=R()*LW,k=R(),s=i*53;wrap3(LW,o=>{if(k<.2)tankWreck(c,x+o,GY+4);else if(k<.4)bannerPole(c,x+o,GY+4,'#8e1b1b','#d9a830');else if(k<.55)sandbags(c,x+o,GY+4,4);else if(k<.7)deadTree(c,x+o,GY+4,s);else if(k<.85)skulls(c,x+o,GY+3,9,s);else rubble(c,x+o,GY+4,'#6a4028',s)})}
   gc.fillStyle='#b9783e';gc.fillRect(0,0,64,H-GY);for(let i=0;i<22;i++){const x=R()*64,y=4+R()*22,w=4+R()*8;gc.fillStyle=R()<.5?'#a86a38':'#c88a50';gc.fillRect(x|0,y|0,w|0,3);gc.fillStyle='#e0aa70';gc.fillRect(x|0,y|0,w-1|0,1)}
   gc.fillStyle='#e0a868';gc.fillRect(0,0,64,2);gc.fillStyle='#8e5428';gc.fillRect(0,3,64,1);
  }else if(th==='forge'){sky=skyCanvas(['#0a0404','#1e0c08','#2e120c','#3a160e']);
   bricks(s2,0,0,LW,GY,'#3a2a26','#1a1210',R,24,12);
-  for(let i=0;i<5;i++){const x=i*192+96;lancet(s2,x,40,44,110,i*17+5)}
+  for(let i=0;i<5;i++){const x=i*192+96;lancet(s2,x,40,44,110,i*17+5);skullCarve(s2,x+96,58,15,'#5a4a40','#120a08');s2.fillStyle='#5a4a40';s2.fillRect(x+80,78,32,4)}
   for(let i=0;i<10;i++){const x=i*96;column(a,x,0,GY,22,'#4a3830')}
   for(let i=0;i<3;i++){const x=i*320+150;wrap3(LW,o=>curtain(a,x+o,40,110+R()*30))}
   for(let i=0;i<4;i++){const x=R()*LW,y=40+R()*30;wrap3(LW,o=>chandelier(a,x+o,y))}
@@ -411,6 +415,7 @@ function genBG(th){if(BGC[th])return BGC[th];const LW=960;const L=[mk(LW,H),mk(L
   for(let i=0;i<9;i++){const x=R()*LW,y=30+R()*70,w=26+R()*40,s=i*37;wrap3(LW,o=>floatRock(a,x+o,y,w,s))}
   for(let i=0;i<5;i++){const x=i*190+R()*40,w=70+R()*50,h=55+R()*45,s=i*19;wrap3(LW,o=>ruin(b,x+o,GY+2,w,h,s,['#4a2450','#200c26','#6a3a70','#ff3ad0']))}
   for(let i=0;i<10;i++){const x=R()*LW,h=40+R()*90,s=i;wrap3(LW,o=>boneSpire(b,x+o,GY+2,h,s))}
+  for(let i=0;i<3;i++){const x=R()*LW,y=GY-60-R()*30;wrap3(LW,o=>skullCarve(b,x+o,y,12,'#8a7080','#1a0820'))}
   for(let i=0;i<14;i++){const x=R()*LW,k=R(),s=i*11;wrap3(LW,o=>{if(k<.4)crystal(c,x+o,GY+3);else if(k<.7)growth(c,x+o,GY+3,s);else skulls(c,x+o,GY+3,10,s)})}
   gc.fillStyle='#3a2838';gc.fillRect(0,0,64,H-GY);for(let i=0;i<12;i++){gc.fillStyle=R()<.5?'#2a1a2a':'#4a3448';gc.fillRect(R()*64|0,4+R()*22|0,4+R()*8|0,2)}
   gc.fillStyle='#ff4ad8';gc.fillRect(8,6,1,7);gc.fillRect(9,12,7,1);gc.fillRect(40,4,1,10);gc.fillRect(41,13,6,1);gc.fillStyle='#5a4058';gc.fillRect(0,0,64,2);
@@ -437,36 +442,44 @@ function drawPlats(th){for(const p of plats){const x=Math.round(p.x-camX);if(x>W
 
 /* ================= CHARACTER ART ================= */
 function heroArt(R,id,st,t){const cy=st.crouch?7:0;const ph=st.run?Math.floor(t/4)%4:0;const bob=st.run&&(ph%2)?-1:0;
- const LC={kas:['#8e1b1b','#2a0a0a','#d9a830'],mir:['#1d1d28','#0b0b10','#a01818'],okt:['#2a5a50','#3a2414','#c87533']}[id];
- if(st.crouch){R(-7,-6,14,6,LC[0]);R(-8,-2,7,2,LC[1]);R(2,-2,7,2,LC[1]);if(id==='kas')R(1,-6,4,2,LC[2])}
- else if(st.air){R(-6,-12,5,8,LC[0]);R(1,-12,5,9,LC[0]);R(-7,-5,6,3,LC[1]);R(1,-4,6,3,LC[1])}
- else{const s=[3,1,-3,-1][ph];R(-5+s,-11,5,9,LC[0]);R(-s,-11,5,9,LC[0]);R(-6+s,-3,7,3,LC[1]);R(-1-s,-3,7,3,LC[1]);if(id==='kas'){R(-5+s,-8,5,2,LC[2]);R(-s,-8,5,2,LC[2])}}
- const y0=cy+bob;const U=(x,y,w,h,c)=>R(x,y+y0,w,h,c);let arm='#8e1b1b',gun='#34343c',gh='#7a7a86',gl=16;
- if(id==='kas'){const cw=st.run?(ph%2?2:0):0;
-  U(-11-cw,-25,4,17,'#5a0a0a');U(-12-cw,-9,4,3,'#5a0a0a');U(-7,-25,14,14,'#8e1b1b');U(-3,-24,9,8,'#a82828');U(-7,-25,14,2,'#d9a830');
-  U(-1,-17,6,11,'#e9e2cf');U(0,-15,4,3,'#d9a830');U(1,-16,2,1,'#fff7c0');U(-7,-13,14,3,'#4a2a10');U(3,-13,2,3,'#d9a830');U(-6,-12,3,3,'#3a1a08');
-  U(-11,-27,8,7,'#8e1b1b');U(-11,-27,8,2,'#d9a830');U(-11,-21,8,1,'#d9a830');U(-9,-25,4,3,'#a82828');
-  U(-5,-34,10,9,'#8e1b1b');U(-5,-34,10,2,'#a82828');U(0,-30,5,2,'#ffd34a');U(3,-30,2,2,'#fff7c0');U(1,-27,4,1,'#3a0a0a');U(2,-26,1,1,'#3a0a0a');U(4,-26,1,1,'#3a0a0a');
-  U(-1,-39,3,5,'#d9a830');U(-1,-41,3,2,'#ffb030');U(0,-43,1,2,'#fff2a0');gl=17}
- else if(id==='mir'){arm='#2b2b3a';gun='#b8c0cc';gh='#ffffff';gl=12;
-  U(-7,-25,13,18,'#2b2b3a');U(-1,-24,5,14,'#3a3a4e');U(-8,-11,4,7+(st.run?ph%2:0),'#23232f');U(4,-11,3,5,'#23232f');U(-7,-14,13,2,'#a01818');U(1,-25,4,3,'#e9e2cf');U(-4,-21,3,3,'#d9a830');
-  U(-4,-31,3,8,'#cfd6e0');U(-1,-30,6,6,'#e8c9a8');U(3,-28,1,1,'#2a1a1a');U(1,-25,3,1,'#c09878');U(-7,-32,14,2,'#15151c');U(-4,-37,8,5,'#15151c');U(-4,-33,8,1,'#a01818')}
- else{arm='#2f6b5f';gun='#c87533';gh='#7dff7a';gl=15;
-  U(-7,-27,14,23,'#2f6b5f');U(-2,-26,5,21,'#3f8a7a');U(-7,-6,14,2,'#c87533');U(-7,-16,14,2,'#c87533');U(-1,-25,2,9,'#1f4a42');U(-6,-15,3,4,'#5a3a1a');
-  U(-5,-35,11,10,'#1f4a42');U(0,-32,6,6,'#0a0a0a');U(1,-31,2,2,'#7dff7a');U(4,-31,1,1,'#7dff7a');U(1,-27,4,1,'#3a3a3a');
-  const sw=Math.round(Math.sin(t*.1));U(-8,-30,3,4,'#c87533');U(-10,-36+sw,3,7,'#c87533');U(-10,-38+sw,8,3,'#c87533');U(-3,-41+sw,3,3,'#d8d8d8');U(-3,-36+sw,3,1,'#d8d8d8');U(-9,-34+sw,1,1,'#7dff7a')}
+ const LC={kas:['#3a3e46','#14161a','#c9a227'],mir:['#1a1a22','#0a0a0e','#7a0a0a'],okt:['#24443e','#2a1a10','#b8742a']}[id];
+ if(st.crouch){R(-8,-6,16,6,LC[0]);R(-9,-2,8,2,LC[1]);R(2,-2,8,2,LC[1]);if(id==='kas')R(1,-6,5,2,LC[2])}
+ else if(st.air){R(-7,-12,6,8,LC[0]);R(1,-12,6,9,LC[0]);R(-8,-5,7,3,LC[1]);R(1,-4,7,3,LC[1])}
+ else{const s=[3,1,-3,-1][ph];R(-6+s,-11,6,9,LC[0]);R(-s,-11,6,9,LC[0]);R(-7+s,-3,8,3,LC[1]);R(-1-s,-3,8,3,LC[1]);if(id==='kas'){R(-6+s,-8,6,2,LC[2]);R(-s,-8,6,2,LC[2])}}
+ const y0=cy+bob;const U=(x,y,w,h,c)=>R(x,y+y0,w,h,c);let arm='#3a3e46',gun='#26282e',gh='#c9a227',gl=17;const cw=st.run?(ph%2?2:0):0;
+ if(id==='kas'){
+  U(-10,-52,2,32,'#2a1a10');U(-17,-50,8,15,'#6a0a0a');U(-17,-50,8,1,'#c9a227');U(-15,-46,4,4,'#e8e0d0');U(-14,-45,1,1,'#200');U(-12,-45,1,1,'#200');U(-17,-36,3,2,'#6a0a0a');U(-12,-36,3,3,'#6a0a0a');
+  U(-13,-29,6,15,'#2a2e34');U(-14,-34,2,6,'#1a1c20');U(-11,-35,2,7,'#1a1c20');
+  U(-12-cw,-22,4,17,'#6a0a0a');U(-13-cw,-7,3,3,'#4a0606');
+  U(-8,-27,16,16,'#3a3e46');U(-4,-26,10,9,'#4a505a');U(-8,-27,16,2,'#c9a227');
+  U(-1,-24,7,5,'#e8e0d0');U(0,-23,2,2,'#200');U(3,-23,2,2,'#200');U(1,-19,5,1,'#e8e0d0');U(2,-19,1,1,'#200');U(4,-19,1,1,'#200');
+  U(-8,-13,16,3,'#2a2018');for(let k=0;k<5;k++)U(-7+k*3,-12,2,1,'#9a9aa2');U(0,-10,7,8,'#6a0a0a');U(0,-10,7,1,'#c9a227');U(2,-8,3,3,'#c9a227');
+  U(-13,-30,10,8,'#3a3e46');U(-13,-30,10,2,'#c9a227');U(-13,-23,10,1,'#c9a227');U(-12,-33,2,3,'#d8d8d8');U(-6,-33,2,3,'#d8d8d8');U(-10,-28,4,3,'#e8e0d0');
+  U(-5,-36,11,10,'#3a3e46');U(-5,-36,11,2,'#5a606a');U(1,-32,5,2,'#ff2a1a');U(4,-32,1,1,'#ffb0a0');U(1,-29,5,3,'#1a1c20');U(2,-28,1,1,'#8a8a92');U(4,-28,1,1,'#8a8a92');U(-2,-39,5,3,'#c9a227');U(-1,-41,3,2,'#e8e0d0')}
+ else if(id==='mir'){arm='#1a1a22';gun='#b8c0cc';gh='#ffffff';gl=12;
+  U(-8,-26,14,19,'#1a1a22');U(-2,-25,6,15,'#2a2a36');U(-9,-12,5,9+(st.run?ph%2:0),'#14141c');U(4,-12,3,6,'#14141c');U(-8,-15,14,3,'#7a0a0a');U(-8,-15,14,1,'#c9a227');
+  U(0,-27,6,3,'#5a4a3a');U(1,-26,4,1,'#7a6a5a');for(let k=0;k<4;k++)U(-5+k,-22+k*3,1,1,'#c0c0c8');U(-2,-12,3,3,'#e8e0d0');U(-1,-11,1,1,'#200');
+  U(-5,-32,3,9,'#cfd6e0');U(-1,-31,6,6,'#d8c0a8');U(3,-29,1,1,'#3a0a0a');U(0,-30,1,4,'#a08070');U(1,-26,4,1,'#b89880');
+  U(-9,-33,18,2,'#0e0e14');U(-5,-39,10,6,'#0e0e14');U(-5,-34,10,1,'#7a0a0a');U(-1,-37,3,2,'#e8e0d0')}
+ else{arm='#24443e';gun='#b8742a';gh='#7dff7a';gl=15;
+  U(-8,-28,16,24,'#24443e');U(-2,-27,6,22,'#2f5a50');U(-8,-6,16,2,'#b8742a');U(-8,-17,16,2,'#b8742a');U(-1,-26,2,9,'#16302a');U(-7,-16,3,5,'#4a3018');U(-5,-14,1,1,'#e8e0d0');
+  U(-6,-37,12,11,'#16302a');U(-1,-34,7,7,'#0a0a0a');U(0,-33,2,2,'#7dff7a');U(3,-33,2,2,'#7dff7a');U(1,-31,2,1,'#7dff7a');U(0,-29,6,2,'#5a5a62');U(1,-29,1,2,'#2a2a2a');U(3,-29,1,2,'#2a2a2a');
+  U(-6,-27,2,8,'#3a3a40');U(-9,-26,2,12,'#2a2a2e');
+  const sw=Math.round(Math.sin(t*.1));const sw2=Math.round(Math.cos(t*.12));
+  U(-9,-32,3,4,'#b8742a');U(-11,-38+sw,3,7,'#b8742a');U(-11,-40+sw,8,3,'#b8742a');U(-4,-43+sw,3,3,'#d8d8d8');U(-4,-38+sw,3,1,'#d8d8d8');U(-10,-36+sw,1,1,'#7dff7a');
+  U(-12,-24,3,3,'#b8742a');U(-15,-29+sw2,3,6,'#b8742a');U(-17,-31+sw2,5,2,'#b8742a');U(-19,-32+sw2,2,4,'#8a8a92');U(-20,-31+sw2,1,2,'#d8d8d8')}
  if(st.dead)return;
- if(st.aim==='u'){U(0,-28,4,8,arm);U(0,-44,4,16,gun);U(1,-44,1,8,gh);if(st.shoot>0){U(-2,-51,8,6,'#fff2a0');U(0,-54,4,3,'#ffb030');U(-1,-49,6,2,'#ffffff')}}
- else if(st.aim==='d'){U(0,-21,4,7,arm);U(0,-15,4,15,gun);U(1,-8,1,6,gh);if(st.shoot>0)U(-2,0,8,6,'#fff2a0')}
- else{U(0,-21,7,4,arm);U(4,-21,gl,4,gun);U(5,-22,gl-6,1,gh);U(6,-17,3,3,gun);if(id==='kas'){U(4+gl-3,-20,3,2,'#1a1a1a');U(8,-17,4,4,'#2a2a30')}
-  if(st.shoot>0){U(4+gl,-24,6,10,'#ffb030');U(4+gl,-22,9,6,'#fff2a0');U(4+gl+8,-21,4,4,'#ffffff')}}
- if(st.melee>0){U(9,-33,4,2,'#ffffff');U(13,-31,3,4,'#ffffff');U(15,-26,3,9,'#ffffff');U(13,-17,3,4,'#ffffff');U(11,-30,2,13,'#bfffff')}}
+ if(st.aim==='u'){U(0,-28,4,8,arm);U(0,-45,5,17,gun);U(1,-45,1,8,gh);if(st.shoot>0){U(-2,-52,9,6,'#fff2a0');U(0,-55,5,3,'#ffb030');U(-1,-50,7,2,'#ffffff')}}
+ else if(st.aim==='d'){U(0,-21,4,7,arm);U(0,-15,5,15,gun);U(1,-8,1,6,gh);if(st.shoot>0)U(-2,0,9,6,'#fff2a0')}
+ else{U(0,-22,8,5,arm);U(4,-22,gl,5,gun);U(5,-23,gl-6,1,gh);U(7,-17,3,4,gun);if(id==='kas'){U(4+gl-3,-21,3,3,'#141414');U(9,-17,4,5,'#1a1c20');U(6,-20,5,1,'#c9a227')}
+  if(st.shoot>0){U(4+gl,-25,6,11,'#ffb030');U(4+gl,-23,9,7,'#fff2a0');U(4+gl+8,-22,4,5,'#ffffff')}}
+ if(st.melee>0){U(9,-34,4,2,'#ffffff');U(13,-32,3,4,'#ffffff');U(15,-27,3,10,'#ffffff');U(13,-17,3,4,'#ffffff');U(11,-31,2,14,'#bfffff')}}
 function drawHeroAt(id,ox,oy,f,st,t,fl){sprite(ox,oy,fl,()=>heroArt(rec(f),id,st,t))}
 function tuskArt(R,e,t){const sk='#7a5a34',skd='#5a3e22',ar='#6c6c74';const ph=Math.abs(e.vx)>.1?Math.floor(t/6)%2:0;
  R(-6+(ph?2:0),-10,5,10,'#4a3a26');R(1-(ph?2:0),-10,5,10,'#4a3a26');R(-7+(ph?2:0),-3,7,3,'#2a2018');R(-(ph?2:0),-3,7,3,'#2a2018');
  R(-8,-22,15,13,sk);R(-8,-22,7,9,ar);R(-7,-21,2,2,'#9a4a22');R(-4,-17,2,2,'#c8c8d0');R(-8,-12,15,3,'#3a2a1a');R(-1,-12,3,3,'#9a8a3a');
  R(1,-29,10,9,sk);R(1,-22,10,3,skd);R(2,-23,2,3,'#f4ecd0');R(8,-23,2,3,'#f4ecd0');R(6,-27,2,2,'#ff2a1a');R(3,-27,3,1,'#2a1a0a');
- R(0,-32,10,4,'#5c5c62');R(0,-32,10,1,'#8a8a92');R(0,-36,2,4,'#d8d0c0');R(8,-35,2,3,'#d8d0c0');R(-9,-20,2,6,'#9a4a22');
+ R(0,-32,10,4,'#5c5c62');R(0,-32,10,1,'#8a8a92');R(0,-36,2,4,'#d8d0c0');R(8,-35,2,3,'#d8d0c0');R(-9,-20,2,6,'#9a4a22');R(-10,-26,2,5,'#d8d0c0');R(-6,-27,2,5,'#d8d0c0');R(-2,-11,5,4,'#e8e0d0');R(-1,-10,1,1,'#200');R(1,-10,1,1,'#200');R(-6,-8,1,3,'#9a9aa2');
  if(e.type==='tusk'){const up=e.st==='atk'&&e.t<18;R(3,-20,5,5,sk);if(up){R(-1,-40,3,14,'#5a3a1a');R(-5,-45,9,6,'#c8c8d0');R(-5,-45,9,1,'#ffffff')}else{R(6,-19,3,10,'#5a3a1a');R(7,-17,9,7,'#c8c8d0');R(7,-17,9,1,'#ffffff');R(14,-17,2,7,'#9a9aa2')}}
  else if(e.type==='tuskGun'){R(3,-20,6,4,sk);R(5,-21,16,5,'#3c3c40');R(5,-22,5,1,'#9a4a22');R(9,-17,3,4,'#3c3c40');R(19,-20,2,3,'#111');if(e.shoot>0){R(21,-23,5,8,'#ffb030');R(21,-21,7,4,'#fff2a0')}}
  else{R(3,-20,5,5,sk);if(e.shoot>0){R(0,-38,7,7,'#2a2a2a');R(3,-40,1,2,'#ff8a2a')}else{R(7,-18,6,6,'#2a2a2a');R(10,-20,1,2,'#ff8a2a')}}}
@@ -475,7 +488,7 @@ function enemyArt(R,e,t){switch(e.type){
  case 'bike':{const wh=Math.floor(t/3)%2;R(-15,-13,30,8,'#5a5a60');R(-13,-15,20,3,'#9a4a22');R(-15,-8,10,8,'#1a1a1a');R(6,-8,10,8,'#1a1a1a');R(-12,-6,4,4,wh?'#555':'#999');R(9,-6,4,4,wh?'#999':'#555');
   R(10,-18,6,7,'#d8d0c0');R(11,-16,1,2,'#000');R(14,-16,1,2,'#000');R(-20,-12,5,3,'#ffb030');R(-24,-12,4,3,wh?'#ff6020':'#ffe080');
   R(-7,-28,11,13,'#7a5a34');R(-7,-28,6,8,'#6c6c74');R(0,-35,9,8,'#7a5a34');R(1,-29,2,2,'#f4ecd0');R(6,-29,2,2,'#f4ecd0');R(5,-33,2,2,'#ff2a1a');R(-1,-37,9,3,'#5c5c62');R(4,-24,9,3,'#7a5a34');break}
- case 'cultist':{const ph=Math.abs(e.vx)>.1?Math.floor(t/6)%2:0;R(-6,-26,12,24,'#3a1f4a');R(-2,-25,4,22,'#4a2a5e');R(-7+ph,-6,14,6,'#2a1236');R(-4,-34,9,9,'#2a1236');R(1,-31,4,5,'#0a0408');R(2,-30,1,1,'#ff4dff');R(4,-30,1,1,'#ff4dff');
+ case 'cultist':{const ph=Math.abs(e.vx)>.1?Math.floor(t/6)%2:0;R(-6,-26,12,24,'#3a1f4a');R(-2,-25,4,22,'#4a2a5e');R(-7+ph,-6,14,6,'#2a1236');R(-4,-34,9,9,'#2a1236');R(0,-32,6,6,'#d8d0c0');R(1,-31,1,2,'#ff4dff');R(4,-31,1,2,'#ff4dff');R(1,-28,4,1,'#3a1010');R(2,-29,1,3,'#3a1010');R(4,-29,1,3,'#3a1010');for(let k=0;k<4;k++)R(-5+k*3,-14+k,2,1,'#9a9aa2');
   R(-2,-21,4,4,'#c03ac0');R(-1,-20,2,2,'#ffffff');R(2,-20,5,4,'#3a1f4a');R(4,-21,14,4,'#2a2a30');R(14,-22,4,1,'#c03ac0');if(e.shoot>0){R(18,-23,5,7,'#ff9aff');R(18,-21,7,3,'#ffffff')}break}
  case 'possessed':{const lp=e.vy<0?-2:0;R(-6,-7,4,7,'#8a8090');R(2,-7,4,7,'#8a8090');R(-7,-18+lp,14,11,'#b8b0c0');R(-7,-22+lp,2,4,'#6a5070');R(-3,-24+lp,2,6,'#6a5070');R(1,-22+lp,2,3,'#6a5070');
   R(3,-23+lp,8,7,'#c8c0d0');R(6,-18+lp,5,2,'#300');R(7,-18+lp,1,1,'#fff');R(9,-18+lp,1,1,'#fff');R(7,-21+lp,2,1,'#ff3ad0');R(6,-14+lp,5,3,'#b8b0c0');R(10,-13+lp,5,1,'#eeeeee');R(10,-11+lp,5,1,'#eeeeee');break}
@@ -865,7 +878,7 @@ function drawHUD(){if(!P)return;
  if(hintT>0&&Math.floor(hintT/20)%4)txt(hint,W/2,H-10,7,'#ffffff','center','#5a0808');
  if(bossE&&!bossE.dead&&bossE.st!=='die'){box(W/2-70,40,140,7,'#000');box(W/2-69,41,138*Math.max(0,bossE.hp)/bossE.max,5,'#d02a2a');box(W/2-69,41,138*Math.max(0,bossE.hp)/bossE.max,2,'#ff8a6a');txt(LV.bossName,W/2,56,6,'#ffb0a0')}
  if(pickT>0)txt(pickLabel,W/2,72,8,'#ffd84a','center','#5a0808',FA);
- if(bannerT>0&&state==='play'){const k=200-bannerT;const x=k<20?-100+k*(W/2+100)/20:W/2;bigText('MISJA '+(lvi+1),x,H/2-22,26,GOLD);if(k>40)bigText('START!',W/2,H/2+14,24,WHT);txt(LV.name,W/2,H/2+36,6,'#e8c26a','center','#000',FA)}
+ if(bannerT>0&&state==='play'){const k=200-bannerT;const x=k<20?-100+k*(W/2+100)/20:W/2;bigText('MISJA '+(lvi+1),x,H/2-22,26,GOLD);if(k>40)bigText('START!',W/2,H/2+14,24,WHT);txt(LV.name,W/2,H/2+36,6,'#e8c26a','center','#000',FA);if(k>60)txt(LV.quote,W/2,H/2+52,8,'#ff8a6a','center','#000')}
  if(bossWarn>0&&Math.floor(bossWarn/12)%2)bigText('UWAGA!',W/2,H/2,30,RED);
  if(state==='clear'&&clearT>30){bigText('MISJA',W/2,H/2-26,24,GOLD);bigText('UKOŃCZONA!',W/2,H/2+6,24,GOLD);txt('WYNIK '+score,W/2,H/2+32,7,'#ffffff','center','#000',FA)}
  if(state==='over'){box(0,0,W,H,'rgba(0,0,0,.55)');bigText('KONIEC GRY',W/2,H/2-18,26,RED);txt('KONTYNUOWAĆ?  '+Math.max(0,Math.ceil(overT/60)),W/2,H/2+12,8,'#ffd84a','center','#000',FA);txt('Z / ENTER = tak     ESC = menu',W/2,H/2+26,7,'#ffffff')}
