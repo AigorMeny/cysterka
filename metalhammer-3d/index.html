@@ -652,7 +652,8 @@ function genDungeon(seed,L){const R=srng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1
   for(let k=0;k<ri(2,5);k++){const i=ri(r.x,r.x+r.w-1),j=ri(r.y,r.y+r.h-1);if(g[idx(i,j)]!==1)continue;const pool=th==='crypt'?['puddle','puddle','candles','rubble','bones2']:th==='flesh'?['blood','blood','tendril','rubble','bones2']:th==='rift'?['crack','crystal','crystal','rubble','bones2']:th==='forge'?['crack','rubble','blood','candles','chain']:th==='fort'?['rubble','blood','crate','bones2','chain']:['candles','rubble','blood','bones2','cobweb'];
    decor.push({t:pool[ri(0,pool.length-1)],x:i+.2+R()*.6,z:j+.2+R()*.6,r:R()*6.28,s:.7+R()*.6})}}
  const wallDeco=[];for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){if(g[idx(i,j)]!==2)continue;for(const[dx,dz] of[[1,0],[-1,0],[0,1],[0,-1]])if(g[idx(i+dx,j+dz)]===1){const h=R();if(h<.16)wallDeco.push({t:'pil',i,j,dx,dz});else if(h<.24)wallDeco.push({t:'ban',i,j,dx,dz});else if(h<.28)wallDeco.push({t:'niche',i,j,dx,dz});break}}
- return{grid:g,rooms,start,boss,torches,props,decor,wallDeco,theme:LVLS[L].theme}}
+ const near=new Uint8Array(N*N);for(let j=0;j<N;j++)for(let i=0;i<N;i++){if(g[idx(i,j)])continue;let f=0;for(let dj=-3;dj<=3&&!f;dj++)for(let di=-3;di<=3;di++){const x=i+di,y=j+dj;if(x>=0&&y>=0&&x<N&&y<N&&g[idx(x,y)]){f=1;break}}near[idx(i,j)]=f}
+ return{grid:g,near,rooms,start,boss,torches,props,decor,wallDeco,theme:LVLS[L].theme}}
 function bfs(g,sx,sy){const d=new Int16Array(N*N).fill(-1);sx|=0;sy|=0;if(sx<0||sy<0||sx>=N||sy>=N)return d;const q=[sx,sy];d[idx(sx,sy)]=0;let h=0;while(h<q.length){const x=q[h++],y=q[h++],c=d[idx(x,y)];for(const[dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=N||ny>=N)continue;const k=idx(nx,ny);if(d[k]>=0)continue;const v=g[k];if(v!==1&&v!==4)continue;d[k]=c+1;q.push(nx,ny)}}return d}
 function astar(sx,sz,tx,tz){sx|=0;sz|=0;tx|=0;tz|=0;if(!walk(tx,tz))return null;const open=[[sx,sz]],came=new Int32Array(N*N).fill(-1),gs=new Float32Array(N*N).fill(1e9),fs=new Float32Array(N*N).fill(1e9);gs[idx(sx,sz)]=0;fs[idx(sx,sz)]=Math.hypot(tx-sx,tz-sz);let it=0;
  while(open.length&&it++<4000){let bi=0;for(let k=1;k<open.length;k++)if(fs[idx(open[k][0],open[k][1])]<fs[idx(open[bi][0],open[bi][1])])bi=k;const[cx,cy]=open.splice(bi,1)[0];if(cx===tx&&cy===tz){const p=[];let k=idx(tx,tz);while(k!==idx(sx,sz)&&k>=0){p.unshift([k%N,(k/N)|0]);k=came[k]}return p}
@@ -828,10 +829,10 @@ function pickGround(mx,my){if(!CAM)return[0,0];const cv=R3.cv;const nx=mx/cv.cli
 function proj3(x,y,z){if(!CAM)return null;const v=CAM.VP;const cx=v[0]*x+v[4]*y+v[8]*z+v[12],cy=v[1]*x+v[5]*y+v[9]*z+v[13],cw=v[3]*x+v[7]*y+v[11]*z+v[15];if(cw<=0)return null;const cv=R3.cv;return[(cx/cw*.5+.5)*cv.clientWidth,(1-(cy/cw*.5+.5))*cv.clientHeight]}
 /* ================= WORLD RENDER ================= */
 function inCut(x,z,px,pz,cdx,cdz){const vx=x-px,vz=z-pz,al=vx*cdx+vz*cdz;return al>.3&&al<10&&Math.abs(vx*cdz-vz*cdx)<4.6}
-function renderWorld(px,pz){const th=W.D.theme,TC=THC[th];const g=W.D.grid;const R=18;const ci=Math.floor(px),cj=Math.floor(pz);
+function renderWorld(px,pz){const th=W.D.theme,TC=THC[th];const g=W.D.grid;const R=16;const ci=Math.floor(px),cj=Math.floor(pz);
  const cdx=Math.sin(cam.yaw),cdz=Math.cos(cam.yaw);const fl=mat('stone',0,1.6,.2,1),wl=mat('brick',0,2,.12,1),rk=mat('stone',0,2.4,.05,.5),trim=mat('stone',0,1,.25,2);const fc=C(TC.floor),wc=C(TC.wall),rc=C(TC.rock),wd=C(TC.wall,.55);const t=T;
  for(let j=cj-R;j<=cj+R;j++)for(let i=ci-R;i<=ci+R;i++){const x=i+.5,z=j+.5;const v=(i<0||j<0||i>=N||j>=N)?0:g[idx(i,j)];
-  if(!v){const cut=inCut(x,z,px,pz,cdx,cdz);const hh=hsh(i*7,j*3);const vx=x-px,vz=z-pz,al=vx*cdx+vz*cdz,lt=Math.abs(vx*cdz-vz*cdx);if(cut||(al>.3&&lt<9+al*.4)){draw('box',trs(x,.12,z,0,0,0,1,.24,1),[rc[0]*.8,rc[1]*.8,rc[2]*.8],rk);continue}
+  if(!v){if(i<0||j<0||i>=N||j>=N||!W.D.near[idx(i,j)])continue;const cut=inCut(x,z,px,pz,cdx,cdz);const hh=hsh(i*7,j*3);const vx=x-px,vz=z-pz,al=vx*cdx+vz*cdz,lt=Math.abs(vx*cdz-vz*cdx);if(cut||(al>.3&&lt<9+al*.4)){draw('box',trs(x,.12,z,0,0,0,1,.24,1),[rc[0]*.8,rc[1]*.8,rc[2]*.8],rk);continue}
    const h=3.1+hh*.9;draw('box',trs(x,h/2,z,0,0,0,1.001,h,1.001),[rc[0]*(.85+hh*.3),rc[1]*(.85+hh*.3),rc[2]*(.85+hh*.3)],rk);if(hh>.72)draw('sph',trs(x+hh-.8,h,z-.2,0,hh*9,0,.9,.55,.8),rc,rk);continue}
   if(v!==2){const k=.88+hsh(i,j)*.24;draw('box',trs(x,-.05,z,0,0,0,1,.1,1),[fc[0]*k,fc[1]*k,fc[2]*k],fl);continue}
   const cut=inCut(x,z,px,pz,cdx,cdz);const k=.9+hsh(i*3,j)*.2;
@@ -951,13 +952,13 @@ function buildMenu(){$('bCtl').onclick=()=>{sfx('sel');showCtl()};drawLogoTo('lo
 function enterGame(){if(!W||!W.D)return;state='play';$('menu').classList.add('hide');['hud','chat','plist','net','help','quest'].forEach(i=>$(i).classList.remove('hide'));if(!enterGame.shown){enterGame.shown=1;setTimeout(showCtl,600)}buildHUD();arriveLevel();chatSys('Witaj w lochu, '+nick+'! Enter otwiera czat.');if(NET.host&&NET.mode==='peer')chatSys('Jesteś gospodarzem tego świata — nie zamykaj karty, gdy inni grają.')}
 /* ================= MAIN LOOP ================= */
 let demo=null;function demoWorld(){if(!demo){const seed=7;demo={lvl:0,cycle:0,seed,D:genDungeon(seed,0),mons:new Map(),items:new Map(),opened:{},bossDead:false}}return demo}
-function resize(){const dpr=Math.min(devicePixelRatio||1,1.5);R3.cv.width=Math.round(innerWidth*dpr);R3.cv.height=Math.round(innerHeight*dpr)}
+function resize(){const dpr=Math.min(devicePixelRatio||1,1.25);R3.cv.width=Math.round(innerWidth*dpr);R3.cv.height=Math.round(innerHeight*dpr)}
 let last=performance.now(),acc=0;
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(100,now-last);last=now;acc+=dt;schedMusic();
+function frame(now){requestAnimationFrame(frame);lastFrameAt=performance.now();const dt=Math.min(100,now-last);last=now;acc+=dt;schedMusic();
  try{while(acc>=1000/60){acc-=1000/60;if((state==='play'||state==='victory')&&W&&P)updPlay(1/60);else T++}
   if((state==='play'||state==='victory')&&W&&P){setupCam(P.x,P.z,.8);renderWorld(P.x,P.z);renderChars();render3(CAM,envFor(W.D.theme));drawLabels();updHUD()}
   else{const Wd=W&&W.D?W:demoWorld();const sv=W;W=Wd;const r=W.D.start;const a=T*.002;cam.yaw=Math.PI/4+Math.sin(a)*.6;setupCam(r.cx+.5+Math.cos(a*.7)*2,r.cy+.5+Math.sin(a*.7)*2,.5);renderWorld(r.cx+.5,r.cy+.5);addLight(r.cx+.5,2.5,r.cy+.5,10,[1,.7,.4],1.4);render3(CAM,envFor(W.D.theme));W=sv;cam.yaw=Math.PI/4}}catch(e){console.error(e)}}
-setInterval(()=>{if(document.hidden&&(state==='play'||state==='victory')&&W&&P){for(let k=0;k<60;k++)updPlay(1/60)}else if(NET.host&&NET.ready)bcast({t:'ping'},false)},1000);
+let lastFrameAt=performance.now();setInterval(()=>{if(performance.now()-lastFrameAt>600&&(state==='play'||state==='victory')&&W&&P){for(let k=0;k<30;k++)updPlay(1/60);last=performance.now()}else if(NET.host&&NET.ready)bcast({t:'ping'},false)},1000);
 function boot(){if(!initR3($('gl'))){document.body.innerHTML='<div style="color:#fff;font:20px Georgia;padding:40px">Twoja przeglądarka nie obsługuje WebGL2. Spróbuj Chrome, Edge lub Firefox.</div>';return}makeTextures();resize();addEventListener('resize',resize);drawLogoTo('logo1',720);buildMenu();requestAnimationFrame(frame)}
 const lockEl=$('lock'),inp=$('pw');
 function unlock(){lockEl.classList.add('hide');$('menu').classList.remove('hide');state='menu';initAudio();playSong('title');setTimeout(()=>$('nick').focus(),50)}
