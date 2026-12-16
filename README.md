@@ -52,3 +52,5 @@ MIT
 ## Metalhammer 3D (multiplayer)
 
 W folderze `metalhammer-3d/` jest wersja 3D z kamerą z góry: wspólny loch dla wszystkich graczy online, nicki nad głowami, czat (Enter) i lista graczy. Wygląd postaci zmienia się po założeniu broni, zbroi, hełmu albo pierścienia. 10 misji w różnych krainach (las, góry, ruiny zamku, wieś, katedra, lochy), klimatyczna muzyka i lektor czytający historię (N); klawisz H pokazuje sterowanie. Pierwsza osoba w grze prowadzi świat, a gdy wyjdzie, przejmuje go ktoś inny. Połączenia idą przez darmowy publiczny serwer PeerJS. Adres: `https://aigormeny.github.io/cysterka/metalhammer-3d/`
+
+Modele postaci i szkieletów w Metalhammer 3D: KayKit Character Pack — Adventurers i Skeletons, autor Kay Lousberg (www.kaylousberg.com), licencja CC0.
